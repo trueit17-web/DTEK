@@ -69,7 +69,7 @@ if [ ! -f .env ]; then
     ask ECOFLOW_SECRET_KEY  "EcoFlow Secret Key"
     ask ECOFLOW_DEVICE_SN   "Серийный номер станции DELTA Pro 3 (MR51...)"
     ask ALLOWED_USER_IDS    "Ваш Telegram ID (через запятую, если несколько; пусто = бот доступен всем)"
-    ask DTEK_GROUP          "Группа отключений ДТЭК" "3.1"
+    ask DTEK_GROUP          "Группа отключений ДТЭК" "15.1"
     cat >> .env <<'ENV'
 DTEK_REGION=dnipro
 ECOFLOW_API_HOST=https://api-e.ecoflow.com

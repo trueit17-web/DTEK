@@ -17,7 +17,7 @@
 #                     Пример: whatsapp_notify: [mode]
 #   dtek            — true: показывать график ДТЭК и слать его изменения; false: только статус станции
 #   dtek_region     — регион в данных ДТЭК (dnipro, kyiv, odesa ...), по умолчанию dnipro
-#   dtek_group      — группа отключений, например "3.1"
+#   dtek_group      — группа отключений, например "15.1"
 #   low_battery_soc — порог уведомления о низком заряде, % (по умолчанию 20)
 #   capacity_wh     — емкость, если станция ее не сообщает (по умолчанию 4096)
 #
@@ -31,7 +31,7 @@ stations:
     telegram_ids: [123456789]
     whatsapp_chats: ["120363000000000000@g.us"]
     dtek: true
-    dtek_group: "3.1"
+    dtek_group: "15.1"
 
   - name: Дача
     access_key: "ДРУГОЙ_ACCESS_KEY"
