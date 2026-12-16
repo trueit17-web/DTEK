@@ -32,7 +32,7 @@ from aiohttp import web
 import yaml
 
 # =====================================================================
-# КОНФИГУРАЦИЯ (Днепр, группа 3.1 + EcoFlow DELTA Pro 3)
+# КОНФИГУРАЦИЯ (Днепр, группа 15.1 + EcoFlow DELTA Pro 3)
 # =====================================================================
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "YOUR_TELEGRAM_BOT_TOKEN")
 
@@ -53,11 +53,11 @@ ECOFLOW_API_HOST = os.getenv("ECOFLOW_API_HOST", "https://api-e.ecoflow.com").rs
 # Паспортная емкость EcoFlow DELTA Pro 3 (4096 Вт·ч; при подключении доп. батарей можно увеличить до 8192 или 12288)
 DELTA_PRO_3_CAPACITY_WH = float(os.getenv("DELTA_PRO_3_CAPACITY_WH", "4096"))
 
-# Настройки ДТЭК Днепровские электросети — г. Днепр, группа 3.1
+# Настройки ДТЭК Днепровские электросети — г. Днепр, группа 15.1
 DTEK_REGION = os.getenv("DTEK_REGION", "dnipro")
 DTEK_ENABLED = os.getenv("DTEK_ENABLED", "1").lower() in ("1", "true", "yes", "on")
 STATIONS_FILE = os.getenv("STATIONS_FILE", "/app/config/stations.yaml")
-DTEK_GROUP = os.getenv("DTEK_GROUP", "3.1")
+DTEK_GROUP = os.getenv("DTEK_GROUP", "15.1")
 KYIV_TZ = ZoneInfo("Europe/Kyiv")
 
 # Фоновые уведомления (пропал/появился свет, низкий заряд, изменение графика)
@@ -99,7 +99,7 @@ class Station:
     whatsapp_events: Set[str] = field(default_factory=lambda: set(WA_EVENTS))
     dtek: bool = True
     dtek_region: str = "dnipro"
-    dtek_group: str = "3.1"
+    dtek_group: str = "15.1"
     low_battery_soc: float = 20.0
 
     @property
@@ -177,7 +177,7 @@ def _parse_stations(raw: Any) -> List[Station]:
             whatsapp_events=_parse_wa_events(it.get("whatsapp_notify"), i),
             dtek=_as_bool(it.get("dtek"), True),
             dtek_region=str(it.get("dtek_region") or "dnipro"),
-            dtek_group=str(it.get("dtek_group") or "3.1"),
+            dtek_group=str(it.get("dtek_group") or "15.1"),
             low_battery_soc=float(it.get("low_battery_soc") or 20),
         ))
     return result
@@ -464,7 +464,7 @@ def format_duration_minutes(minutes: int, calculated_fallback: Optional[int] = N
 
 
 # =====================================================================
-# 2. КЛИЕНТ ГРАФИКОВ ОТКЛЮЧЕНИЙ ДТЭК (г. Днепр, группа 3.1)
+# 2. КЛИЕНТ ГРАФИКОВ ОТКЛЮЧЕНИЙ ДТЭК (г. Днепр, группа 15.1)
 # =====================================================================
 def _idx_to_time(idx: int) -> str:
     """Переводит индекс 30-минутного интервала (0..48) в формат ЧЧ:ММ."""
